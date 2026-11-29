@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `compactNumber()`: new `maximumFractionDigits` option, `1` by default.
 - Helpers: the `CompactNumberOptions` type is exported from `lapikit/helpers`.
 
+### Fixed
+
+- `kit:dialog`: a drag that ends on the backdrop no longer closes the dialog.
+- `kit:dialog`: the backdrop closes it only when pressed and released on it.
+
 ## [0.8.8] - 2026-11-27
 
 ### Added
