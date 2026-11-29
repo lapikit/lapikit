@@ -82,8 +82,17 @@
 		open = false;
 	}
 
+	let pressedOnBackdrop = false;
+
+	function handleBackdropPointerdown(event: PointerEvent) {
+		pressedOnBackdrop = event.target === ref;
+	}
+
 	function handleBackdropClick(event: MouseEvent) {
-		if (event.target !== ref || persistent) return;
+		const startedOnBackdrop = pressedOnBackdrop;
+		pressedOnBackdrop = false;
+
+		if (event.target !== ref || !startedOnBackdrop || persistent) return;
 		open = false;
 	}
 </script>
@@ -100,6 +109,7 @@
 	{...split.aria}
 	onclose={handleClose}
 	oncancel={handleCancel}
+	onpointerdown={handleBackdropPointerdown}
 	onclick={handleBackdropClick}
 >
 	<div

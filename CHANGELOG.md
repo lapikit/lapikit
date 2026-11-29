@@ -3,6 +3,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.9] - 2026-11-29
+
+### Added
+
+- `compactNumber()`: new `locale` option, `'en'` by default.
+- `compactNumber()`: new `maximumFractionDigits` option, `1` by default.
+- Helpers: the `CompactNumberOptions` type is exported from `lapikit/helpers`.
+
+### Fixed
+
+- `kit:dialog`: a drag that ends on the backdrop no longer closes the dialog.
+- `kit:dialog`: the backdrop closes it only when pressed and released on it.
+
 ## [0.8.8] - 2026-11-27
 
 ### Added
