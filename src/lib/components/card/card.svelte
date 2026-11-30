@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { pressableAttrs, useComponentAttrs, elevationAttrs, useIsInteractive } from '$lib/utils';
-	import { ripple } from '$lib/animations';
+	import { pressableAttrs, useComponentAttrs, elevationAttrs, useIsInteractive } from '#lib/utils';
+	import { ripple } from '#lib/animations';
 	import type { CardProps } from './card.types.ts';
 
 	let {

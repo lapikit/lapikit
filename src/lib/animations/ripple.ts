@@ -1,4 +1,4 @@
-import type { RippleProps } from '$lib/@types';
+import type { RippleProps } from '#lib/@types';
 
 const triggerEvents = ['pointerdown', 'keydown'] as const;
 const cancelEvents = ['pointerleave', 'pointercancel', 'dragleave', 'pointerup', 'keyup', 'blur'];

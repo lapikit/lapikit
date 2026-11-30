@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { useComponentAttrs, elevationAttrs } from '$lib/utils';
+	import { useComponentAttrs, elevationAttrs } from '#lib/utils';
 	import type { AccordionItemProps, ModelAccordionItemProps } from '../accordion.types.ts';
 
 	let {
@@ -108,7 +108,7 @@
 </svelte:element>
 
 <style lang="scss">
-	@use '$lib/styles' as *;
+	@use '../../../styles' as *;
 
 	:where(.kit-accordion-item) {
 		@include color(kit-accordion-item, var(--kit-color-surface-1), var(--kit-color-text));

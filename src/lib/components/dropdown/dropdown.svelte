@@ -9,7 +9,7 @@
 		useComponentAttrs,
 		elevationAttrs,
 		type FloatingAnchor
-	} from '$lib/utils';
+	} from '#lib/utils';
 	import type {
 		DropdownProps,
 		DropdownTriggerModel,

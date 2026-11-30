@@ -1,5 +1,5 @@
-import type { FloatingSide } from '$lib/utils/floating';
-import type { ColorProps, DensityType, ElevationProps, KitProps, RoundedType } from '$lib/@types';
+import type { FloatingSide } from '#lib/utils';
+import type { ColorProps, DensityType, ElevationProps, KitProps, RoundedType } from '#lib/@types';
 import type { Snippet } from 'svelte';
 
 /** The attributes to spread on the element that opens the popover */

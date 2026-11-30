@@ -5,7 +5,7 @@
 		unlockScroll,
 		useComponentAttrs,
 		elevationAttrs
-	} from '$lib/utils';
+	} from '#lib/utils';
 	import type { DialogProps } from './dialog.types.ts';
 
 	let {

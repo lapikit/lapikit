@@ -1,4 +1,4 @@
-@use '$lib/styles' as *;
+@use '../../styles' as *;
 
 :where(.kit-appbar) {
 	@include color(kit-appbar, var(--kit-color-surface-1), var(--kit-color-text));

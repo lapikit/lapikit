@@ -7,7 +7,7 @@ import type {
 	RoundedType,
 	SizeType,
 	VariantType
-} from '$lib/@types';
+} from '#lib/@types';
 
 type Orientation = 'horizontal' | 'vertical';
 

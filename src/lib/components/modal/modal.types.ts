@@ -7,7 +7,7 @@ import type {
 	KitProps,
 	OverlayPositionType,
 	RoundedType
-} from '$lib/@types';
+} from '#lib/@types';
 
 type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full';
 

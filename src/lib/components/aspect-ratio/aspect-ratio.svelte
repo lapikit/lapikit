@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { useComponentAttrs } from '$lib/utils';
+	import { useComponentAttrs } from '#lib/utils';
 	import type { AspectRatioProps, AspectRatioValue } from './aspect-ratio.types.ts';
 
 	const FALLBACK_RATIO = 16 / 9;

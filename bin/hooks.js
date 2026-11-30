@@ -212,14 +212,18 @@ export async function findViteConfigFile(projectPath) {
 }
 
 function findSveltekitPluginCall(content) {
-	const match = content.match(/sveltekit\s*\(\s*\{/);
+	const match = content.match(/\bsveltekit\s*\(\s*([{)])/);
 	if (!match) return null;
 
-	const openBraceIndex = match.index + match[0].length - 1;
-	const closeBraceIndex = findMatchingDelimiter(content, openBraceIndex, '{', '}');
+	const delimiterIndex = match.index + match[0].length - 1;
+	if (match[1] === ')') {
+		return { empty: true, callStart: match.index, callEnd: delimiterIndex + 1 };
+	}
+
+	const closeBraceIndex = findMatchingDelimiter(content, delimiterIndex, '{', '}');
 	if (closeBraceIndex === -1) return null;
 
-	return { openBraceIndex, closeBraceIndex };
+	return { empty: false, openBraceIndex: delimiterIndex, closeBraceIndex };
 }
 
 export async function addLiliPreprocessToViteConfig(viteConfigFile, pluginKeys = []) {
@@ -239,37 +243,44 @@ export async function addLiliPreprocessToViteConfig(viteConfigFile, pluginKeys =
 
 	const pluginCall = findSveltekitPluginCall(content);
 	if (!pluginCall) {
-		throw new Error(`Could not find a sveltekit({ ... }) plugin call in ${viteConfigFile}`);
+		throw new Error(`Could not find a sveltekit() plugin call in ${viteConfigFile}`);
 	}
 
-	const { openBraceIndex, closeBraceIndex } = pluginCall;
-	const objectSource = content.slice(openBraceIndex, closeBraceIndex + 1);
-	const updatedObject = injectPreprocessEntry(objectSource, pluginKeys);
-	content = content.slice(0, openBraceIndex) + updatedObject + content.slice(closeBraceIndex + 1);
+	if (pluginCall.empty) {
+		const call = `sveltekit({ preprocess: [${buildPreprocessCall(pluginKeys)}] })`;
+		content = content.slice(0, pluginCall.callStart) + call + content.slice(pluginCall.callEnd);
+	} else {
+		const { openBraceIndex, closeBraceIndex } = pluginCall;
+		const objectSource = content.slice(openBraceIndex, closeBraceIndex + 1);
+		const updatedObject = injectPreprocessEntry(objectSource, pluginKeys);
+		content = content.slice(0, openBraceIndex) + updatedObject + content.slice(closeBraceIndex + 1);
+	}
 	content = insertImportLine(content, lapikitImport);
 
 	await fs.writeFile(viteConfigFile, content);
 	terminal('success', `lapikitPreprocess added to ${viteConfigFile}`);
 }
 
-// Since SvelteKit 2.62, Svelte/preprocess config can be passed directly to the
-// sveltekit() vite plugin instead of svelte.config.js — when it is, svelte.config.js
-// is ignored, so the vite.config plugin call takes priority when both exist.
 export async function resolveSveltePreprocessTarget(projectPath) {
 	const viteConfigFile = await findViteConfigFile(projectPath);
-	if (viteConfigFile) {
-		const content = await fs.readFile(viteConfigFile, 'utf-8');
-		if (findSveltekitPluginCall(content)) {
-			return { file: viteConfigFile, add: addLiliPreprocessToViteConfig };
-		}
+	const pluginCall = viteConfigFile
+		? findSveltekitPluginCall(await fs.readFile(viteConfigFile, 'utf-8'))
+		: null;
+
+	if (pluginCall && !pluginCall.empty) {
+		return { file: viteConfigFile, add: addLiliPreprocessToViteConfig };
 	}
 
 	try {
 		const svelteConfigFile = await findSvelteConfigFile(projectPath);
 		return { file: svelteConfigFile, add: addLiliPreprocess };
 	} catch {
+		if (pluginCall) {
+			return { file: viteConfigFile, add: addLiliPreprocessToViteConfig };
+		}
+
 		throw new Error(
-			'No svelte.config file found, and no sveltekit({ ... }) plugin config found in vite.config.(js|ts) ' +
+			'No svelte.config file found, and no sveltekit() plugin call found in vite.config.(js|ts). ' +
 				"Add lapikitPreprocess() manually: import { lapikitPreprocess } from 'lapikit/preprocess'; " +
 				'then add it to your preprocess array.'
 		);

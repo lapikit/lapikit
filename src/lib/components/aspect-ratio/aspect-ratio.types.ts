@@ -1,4 +1,4 @@
-import type { KitProps } from '$lib/@types';
+import type { KitProps } from '#lib/@types';
 
 export type AspectRatioValue = string | number;
 type AspectRatioFit = 'cover' | 'contain' | 'fill';

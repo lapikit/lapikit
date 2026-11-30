@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { useComponentAttrs, elevationAttrs } from '$lib/utils';
+	import { useComponentAttrs, elevationAttrs } from '#lib/utils';
 	import type { ToolbarProps } from './toolbar.types.ts';
 
 	let {

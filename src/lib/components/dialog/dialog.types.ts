@@ -7,7 +7,7 @@ import type {
 	KitProps,
 	OverlayPositionType,
 	RoundedType
-} from '$lib/@types';
+} from '#lib/@types';
 
 type DialogSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 

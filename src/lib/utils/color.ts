@@ -1,5 +1,5 @@
 import { DEV } from 'esm-env';
-import type { ColorProps } from '$lib/@types';
+import type { ColorProps } from '#lib/@types';
 
 const paletteName = /^[a-zA-Z][\w-]*$/;
 const unsafe = /[;{}]/;

@@ -1,4 +1,4 @@
-import type { KitProps } from '$lib/@types';
+import type { KitProps } from '#lib/@types';
 
 type Orientation = 'horizontal' | 'vertical';
 

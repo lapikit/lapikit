@@ -3,6 +3,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Insiders
+
+### Added
+
+- CLI: supports SvelteKit 3 projects with an empty `sveltekit()` plugin call.
+
+### Changed
+
+- Svelte: the minimum version is now `5.53.0` (peer dependency `^5.53.0`).
+- Tooling: Lapikit is developed with SvelteKit 3, Vite 8 and TypeScript 6.
+- Tooling: internal imports use `#lib` instead of `$lib`.
+
 ## [0.8.9] - 2026-11-29
 
 ### Added

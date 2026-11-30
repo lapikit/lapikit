@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { useComponentAttrs } from '$lib/utils';
+	import { useComponentAttrs } from '#lib/utils';
 	import { setListContext } from './list.context.ts';
 	import type { ListProps } from './list.types.ts';
 

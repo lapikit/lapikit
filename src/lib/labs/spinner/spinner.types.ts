@@ -1,4 +1,4 @@
-import type { ColorProps, KitProps } from '$lib/@types';
+import type { ColorProps, KitProps } from '#lib/@types';
 
 export type SpinnerProps = KitProps<{
 	ref?: HTMLElement | null;

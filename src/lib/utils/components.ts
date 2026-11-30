@@ -7,7 +7,7 @@ import type {
 	PropValue,
 	SStyleProp,
 	useStylesProps
-} from '$lib/@types';
+} from '#lib/@types';
 import type { ClassValue } from 'svelte/elements';
 import { makeComponentProps } from './props.js';
 import { colorStyle } from './color.js';

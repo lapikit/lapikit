@@ -5,7 +5,7 @@ import type {
 	KitProps,
 	RoundedType,
 	SizeType
-} from '$lib/@types';
+} from '#lib/@types';
 
 export type AvatarProps = KitProps<{
 	ref?: HTMLElement | null;

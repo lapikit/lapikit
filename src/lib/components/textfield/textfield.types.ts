@@ -1,5 +1,5 @@
 import type { HTMLInputAttributes } from 'svelte/elements';
-import type { KitBaseProps } from '$lib/@types';
+import type { KitBaseProps } from '#lib/@types';
 import type { FieldBaseProps } from '../field/field.types';
 
 type FieldOwnedAttributes = keyof FieldBaseProps | 'size' | 'type' | 'value';

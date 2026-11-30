@@ -7,7 +7,7 @@ import type {
 	RoundedType,
 	SizeType,
 	VariantType
-} from '$lib/@types';
+} from '#lib/@types';
 
 export type FieldVariant = VariantType;
 

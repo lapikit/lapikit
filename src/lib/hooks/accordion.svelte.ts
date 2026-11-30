@@ -1,4 +1,4 @@
-import type { AccordionOptions } from '$lib/@types';
+import type { AccordionOptions } from '#lib/@types';
 
 export function useAccordion({ multiple = false, readOnly = false }: AccordionOptions = {}) {
 	// state
