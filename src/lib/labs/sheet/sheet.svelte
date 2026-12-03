@@ -3,8 +3,8 @@
 	 * Sheet component
 	 * @description A simple sheet component for experimentation for developers Lapikit. Please don't use it in production.
 	 */
-	import { pressableAttrs, useComponentAttrs, elevationAttrs, useIsInteractive } from '$lib/utils';
-	import { ripple } from '$lib/animations';
+	import { pressableAttrs, useComponentAttrs, elevationAttrs, useIsInteractive } from '#lib/utils';
+	import { ripple } from '#lib/animations';
 	import type { SheetProps } from './sheet.types.ts';
 
 	let {

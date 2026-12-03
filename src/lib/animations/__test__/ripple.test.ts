@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ripple } from '$lib/animations';
+import { ripple } from '#lib/animations';
 
 // jsdom does not implement PointerEvent
 if (!('PointerEvent' in globalThis)) {

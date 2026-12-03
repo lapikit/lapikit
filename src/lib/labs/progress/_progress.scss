@@ -1,4 +1,4 @@
-@use '$lib/styles' as *;
+@use '../../styles' as *;
 
 :where(.kit-progress) {
 	--kit-progress-thickness: 4px;

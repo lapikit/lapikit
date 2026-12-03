@@ -1,4 +1,4 @@
-import type { KitProps, SizeType } from '$lib/@types';
+import type { KitProps, SizeType } from '#lib/@types';
 import type { TooltipValue } from '../tooltip/tooltip.types';
 
 export type IconProps = KitProps<{

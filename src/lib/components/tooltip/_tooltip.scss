@@ -1,4 +1,4 @@
-@use '$lib/styles' as *;
+@use '../../styles' as *;
 
 :where(.kit-tooltip) {
 	@include color(kit-tooltip, var(--kit-color-surface-2), var(--kit-color-text));

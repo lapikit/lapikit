@@ -1,4 +1,4 @@
-import type { PropValue } from '$lib/@types';
+import type { PropValue } from '#lib/@types';
 
 /**
  * Makes component props by separating s-class and s-style directives from other props.

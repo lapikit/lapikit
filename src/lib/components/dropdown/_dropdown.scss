@@ -1,4 +1,4 @@
-@use '$lib/styles' as *;
+@use '../../styles' as *;
 
 :where(.kit-dropdown-content) {
 	@include color(kit-dropdown-content, var(--kit-color-surface-3), var(--kit-color-text));

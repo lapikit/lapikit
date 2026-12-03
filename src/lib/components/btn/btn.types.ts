@@ -9,7 +9,7 @@ import type {
 	RoundedType,
 	SizeType,
 	VariantType
-} from '$lib/@types';
+} from '#lib/@types';
 import type { Snippet } from 'svelte';
 import type { TooltipValue } from '../tooltip/tooltip.types';
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { useComponentAttrs } from '$lib/utils';
+	import { useComponentAttrs } from '#lib/utils';
 	import type { SeparatorProps } from './separator.types.ts';
 
 	let {

@@ -10,7 +10,7 @@ export type {
 	RoundedType,
 	SizeType,
 	VariantType
-} from '$lib/@types';
+} from '#lib/@types';
 export type {
 	AccordionProps,
 	AccordionItemProps,

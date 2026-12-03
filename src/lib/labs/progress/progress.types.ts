@@ -1,4 +1,4 @@
-import type { ColorProps, KitProps, RoundedType } from '$lib/@types';
+import type { ColorProps, KitProps, RoundedType } from '#lib/@types';
 
 export type ProgressProps = KitProps<{
 	ref?: HTMLElement | null;

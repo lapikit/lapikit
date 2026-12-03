@@ -7,7 +7,7 @@ import type {
 	KitProps,
 	RoundedType,
 	VariantType
-} from '$lib/@types';
+} from '#lib/@types';
 
 export type SheetProps = KitProps<
 	{

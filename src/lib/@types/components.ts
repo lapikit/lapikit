@@ -6,7 +6,7 @@ import type {
 	PropValue,
 	SStyleProp,
 	StylePropertiesType
-} from '$lib/@types';
+} from '#lib/@types';
 import type {
 	ClassValue,
 	HTMLAnchorAttributes,

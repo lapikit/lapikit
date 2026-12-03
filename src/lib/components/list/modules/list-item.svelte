@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { ripple } from '$lib/animations';
-	import { pressableAttrs, useComponentAttrs, useIsInteractive } from '$lib/utils';
+	import { ripple } from '#lib/animations';
+	import { pressableAttrs, useComponentAttrs, useIsInteractive } from '#lib/utils';
 	import { getListContext } from '../list.context.ts';
 	import type { ListItemProps } from '../list.types.ts';
 
@@ -90,7 +90,7 @@
 {/if}
 
 <style lang="scss">
-	@use '$lib/styles' as *;
+	@use '../../../styles' as *;
 
 	:where(.kit-list-item) {
 		@include color(kit-list-item, var(--kit-color-surface-2), var(--kit-color-text));

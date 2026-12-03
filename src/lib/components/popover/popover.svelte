@@ -7,7 +7,7 @@
 		onEscape,
 		useComponentAttrs,
 		elevationAttrs
-	} from '$lib/utils';
+	} from '#lib/utils';
 	import type { PopoverProps, PopoverTriggerProps } from './popover.types.ts';
 
 	let {

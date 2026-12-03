@@ -1,4 +1,4 @@
-import type { ThemeOptions, ThemeAction } from '$lib/@types';
+import type { ThemeOptions, ThemeAction } from '#lib/@types';
 import type { Action } from 'svelte/action';
 import { MediaQuery } from 'svelte/reactivity';
 

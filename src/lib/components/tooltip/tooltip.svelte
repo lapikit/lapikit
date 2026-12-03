@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { DEV } from 'esm-env';
-	import { findTrigger, floating, onEscape, useComponentAttrs } from '$lib/utils';
+	import { findTrigger, floating, onEscape, useComponentAttrs } from '#lib/utils';
 	import type { TooltipProps, TooltipTriggerProps } from './tooltip.types.ts';
 
 	let {

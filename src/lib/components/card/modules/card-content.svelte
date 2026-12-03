@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { CardContentProps } from '../card.types';
-	import { useComponentAttrs } from '$lib/utils';
+	import { useComponentAttrs } from '#lib/utils';
 
 	let {
 		ref = $bindable(),

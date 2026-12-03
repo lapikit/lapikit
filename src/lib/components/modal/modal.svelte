@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { onEscape, useComponentAttrs, elevationAttrs } from '$lib/utils';
+	import { onEscape, useComponentAttrs, elevationAttrs } from '#lib/utils';
 	import { isTopModal, popModal, pushModal } from './modal.svelte.ts';
 	import type { ModalProps } from './modal.types.ts';
 
