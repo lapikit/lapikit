@@ -24,6 +24,7 @@ export const lapikitComponentPaths: Readonly<Record<string, string>> = {
 	spacer: 'spacer/spacer.svelte',
 	separator: 'separator/separator.svelte',
 	chip: 'chip/chip.svelte',
+	checkbox: 'checkbox/checkbox.svelte',
 	card: 'card/card.svelte',
 	'card-title': 'card/modules/card-title.svelte',
 	'card-content': 'card/modules/card-content.svelte',
