@@ -54,6 +54,7 @@ export type {
 } from './list/list.types';
 export type { ModalProps } from './modal/modal.types';
 export type { PopoverProps, PopoverTriggerProps } from './popover/popover.types';
+export type { RadioProps, RadioValue, RadioVariant } from './radio/radio.types';
 export type { SeparatorProps } from './separator/separator.types';
 export type { SpacerProps } from './spacer/spacer.types';
 export type { TextfieldProps } from './textfield/textfield.types';
@@ -78,6 +79,7 @@ export { default as KitCardActions } from './card/modules/card-actions.svelte';
 export { default as KitCardContainer } from './card/modules/card-container.svelte';
 export { default as KitChip } from './chip/chip.svelte';
 export { default as KitCheckbox } from './checkbox/checkbox.svelte';
+export { default as KitRadio } from './radio/radio.svelte';
 export { default as KitAvatar } from './avatar/avatar.svelte';
 export { default as KitDropdown } from './dropdown/dropdown.svelte';
 export { default as KitPopover } from './popover/popover.svelte';
