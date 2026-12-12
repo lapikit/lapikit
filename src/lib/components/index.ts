@@ -30,6 +30,7 @@ export type {
 	CardMediaProps,
 	CardTitleProps
 } from './card/card.types';
+export type { CheckboxProps, CheckboxVariant } from './checkbox/checkbox.types';
 export type { ChipProps } from './chip/chip.types';
 export type { DialogProps } from './dialog/dialog.types';
 export type {
@@ -76,6 +77,7 @@ export { default as KitCardContent } from './card/modules/card-content.svelte';
 export { default as KitCardActions } from './card/modules/card-actions.svelte';
 export { default as KitCardContainer } from './card/modules/card-container.svelte';
 export { default as KitChip } from './chip/chip.svelte';
+export { default as KitCheckbox } from './checkbox/checkbox.svelte';
 export { default as KitAvatar } from './avatar/avatar.svelte';
 export { default as KitDropdown } from './dropdown/dropdown.svelte';
 export { default as KitPopover } from './popover/popover.svelte';

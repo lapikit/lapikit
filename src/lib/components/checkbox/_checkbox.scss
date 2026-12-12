@@ -1,0 +1,184 @@
+@use '../../styles' as *;
+@use './variables' as *;
+
+:where(.kit-checkbox) {
+	@include color(kit-checkbox, var(--kit-color-accent), var(--kit-color-on-accent));
+
+	--kit-checkbox-ink: var(
+		--kit-checkbox-text-color,
+		var(--kit-checkbox-color, var(--kit-color-accent-text, var(--kit-color-accent)))
+	);
+
+	--kit-checkbox-stroke: color-mix(in oklab, var(--kit-color-text) 55%, transparent);
+	--kit-checkbox-control-size: calc(
+		var(--kit-checkbox-control) + var(--kit-checkbox-density-offset) / 2
+	);
+	--kit-checkbox-control-radius: 50%;
+	--kit-checkbox-label-gap: calc(var(--kit-checkbox-gap) + var(--kit-checkbox-density-offset) / 4);
+	--kit-checkbox-label-offset: calc(
+		(var(--kit-checkbox-control-size) - var(--kit-checkbox-font) * 1.25) / 2
+	);
+}
+
+:where(.kit-checkbox[data-error='true']) {
+	--kit-checkbox-stroke: var(--kit-color-error);
+	--kit-checkbox-bg: var(--kit-color-error);
+	--kit-checkbox-fg: var(--kit-color-on-error);
+	--kit-checkbox-ink: var(--kit-color-error-text, var(--kit-color-error));
+}
+
+:where(.kit-checkbox[data-variant='tonal']) {
+	--kit-checkbox-bg: color-mix(in oklab, var(--kit-checkbox-ink) 16%, transparent);
+	--kit-checkbox-fg: var(--kit-checkbox-ink);
+}
+
+.kit-checkbox {
+	display: inline-flex;
+	flex-direction: column;
+	font-family: var(--kit-font);
+	font-size: var(--kit-checkbox-font);
+
+	&__wrapper {
+		display: inline-flex;
+		align-items: flex-start;
+		cursor: pointer;
+	}
+
+	&__control {
+		position: relative;
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: var(--kit-checkbox-control-size);
+		height: var(--kit-checkbox-control-size);
+		margin-inline: calc((var(--kit-checkbox-box) - var(--kit-checkbox-control-size)) / 2);
+		border-radius: var(--kit-checkbox-control-radius);
+		color: var(--kit-checkbox-ink);
+
+		&::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+			background-color: currentColor;
+			opacity: 0;
+			pointer-events: none;
+			@include color-transition((opacity));
+		}
+	}
+
+	&__input,
+	&__icon {
+		grid-area: 1 / 1;
+	}
+
+	&__input {
+		appearance: none;
+		position: relative;
+		box-sizing: border-box;
+		width: var(--kit-checkbox-box);
+		height: var(--kit-checkbox-box);
+		margin: 0;
+		border: 2px solid var(--kit-checkbox-stroke);
+		border-radius: var(--kit-checkbox-radius);
+		background-color: transparent;
+		cursor: inherit;
+		@include color-transition((background-color, border-color));
+
+		&:focus-visible {
+			outline: 2px solid var(--kit-color-focus);
+			outline-offset: 2px;
+		}
+
+		&:is(:checked, :indeterminate) {
+			border-color: var(--kit-checkbox-bg);
+			background-color: var(--kit-checkbox-bg);
+		}
+	}
+
+	&__icon {
+		position: relative;
+		width: var(--kit-checkbox-box);
+		height: var(--kit-checkbox-box);
+		fill: none;
+		stroke: var(--kit-checkbox-fg);
+		stroke-width: 3;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		pointer-events: none;
+
+		path {
+			stroke-dasharray: 1;
+			stroke-dashoffset: 1;
+			transition: stroke-dashoffset var(--kit-animation-component) ease;
+
+			@media (prefers-reduced-motion: reduce) {
+				transition: none;
+			}
+		}
+	}
+
+	&__input:checked:not(:indeterminate) + &__icon &__check,
+	&__input:indeterminate + &__icon &__dash {
+		stroke-dashoffset: 0;
+	}
+
+	&__label {
+		padding-block: var(--kit-checkbox-label-offset);
+		padding-inline-start: var(--kit-checkbox-label-gap);
+		line-height: 1.25;
+		color: var(--kit-color-text);
+	}
+
+	&__message {
+		padding-block-start: 0.25rem;
+		padding-inline-start: calc(var(--kit-checkbox-box) + var(--kit-checkbox-label-gap));
+		font-size: 0.75rem;
+		line-height: 1.2;
+		color: var(--kit-color-text-muted);
+	}
+
+	&[data-with-message='true'] &__control {
+		margin-block-end: calc(var(--kit-checkbox-label-offset) * -1);
+	}
+
+	&[data-with-message='true'] &__label {
+		padding-block-end: 0;
+	}
+
+	&[data-error='true'] &__message {
+		color: var(--kit-color-error-text, var(--kit-color-error));
+	}
+
+	&:not([data-disabled='true'], [data-readonly='true']) &__wrapper:hover &__control::before {
+		opacity: 0.08;
+	}
+
+	&[data-readonly='true'] &__wrapper {
+		cursor: default;
+	}
+
+	&[data-disabled='true'] {
+		opacity: var(--kit-disabled-opacity, 0.55);
+		pointer-events: none;
+		user-select: none;
+	}
+}
+
+/**
+ * size
+ * @link https://lapikit.dev/docs/components/checkbox#size
+ */
+@include sizes(kit-checkbox, $sizes, $keys: (box, control, gap, font));
+
+/**
+ * rounded
+ * @link https://lapikit.dev/docs/customize
+ */
+@include rounded(kit-checkbox, (0, xs, sm, md, lg, xl, full));
+
+/**
+ * density
+ * @link https://lapikit.dev/docs/components/checkbox#density
+ */
+@include density(kit-checkbox);
