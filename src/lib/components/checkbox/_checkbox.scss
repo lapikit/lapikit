@@ -9,11 +9,15 @@
 		var(--kit-checkbox-color, var(--kit-color-accent-text, var(--kit-color-accent)))
 	);
 
-	--kit-checkbox-stroke: color-mix(in oklab, var(--kit-color-text) 45%, transparent);
+	--kit-checkbox-stroke: color-mix(in oklab, var(--kit-color-text) 55%, transparent);
 	--kit-checkbox-control-size: calc(
-		var(--kit-checkbox-control) + var(--kit-checkbox-density-offset)
+		var(--kit-checkbox-control) + var(--kit-checkbox-density-offset) / 2
 	);
 	--kit-checkbox-control-radius: 50%;
+	--kit-checkbox-label-gap: calc(var(--kit-checkbox-gap) + var(--kit-checkbox-density-offset) / 4);
+	--kit-checkbox-label-offset: calc(
+		(var(--kit-checkbox-control-size) - var(--kit-checkbox-font) * 1.25) / 2
+	);
 }
 
 :where(.kit-checkbox[data-error='true']) {
@@ -36,7 +40,7 @@
 
 	&__wrapper {
 		display: inline-flex;
-		align-items: center;
+		align-items: flex-start;
 		cursor: pointer;
 	}
 
@@ -120,17 +124,26 @@
 	}
 
 	&__label {
-		padding-inline-start: var(--kit-checkbox-gap);
+		padding-block: var(--kit-checkbox-label-offset);
+		padding-inline-start: var(--kit-checkbox-label-gap);
 		line-height: 1.25;
 		color: var(--kit-color-text);
 	}
 
 	&__message {
 		padding-block-start: 0.25rem;
-		padding-inline-start: calc(var(--kit-checkbox-box) + var(--kit-checkbox-gap));
+		padding-inline-start: calc(var(--kit-checkbox-box) + var(--kit-checkbox-label-gap));
 		font-size: 0.75rem;
 		line-height: 1.2;
 		color: var(--kit-color-text-muted);
+	}
+
+	&[data-with-message='true'] &__control {
+		margin-block-end: calc(var(--kit-checkbox-label-offset) * -1);
+	}
+
+	&[data-with-message='true'] &__label {
+		padding-block-end: 0;
 	}
 
 	&[data-error='true'] &__message {
@@ -162,7 +175,7 @@
  * rounded
  * @link https://lapikit.dev/docs/customize
  */
-@include rounded(kit-checkbox, (0, xs, sm, md, full));
+@include rounded(kit-checkbox, (0, xs, sm, md, lg, xl, full));
 
 /**
  * density

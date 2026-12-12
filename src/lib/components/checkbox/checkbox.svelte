@@ -32,7 +32,11 @@
 	const generatedId = $props.id();
 
 	let attrs = $derived(
-		useComponentAttrs('kit-checkbox', { className, sClass, styleAttr, sStyle, color }, rest)
+		useComponentAttrs(
+			'kit-checkbox',
+			{ className, sClass, styleAttr, sStyle, color, active: checked || indeterminate },
+			rest
+		)
 	);
 
 	let inputId = $derived(id || generatedId);
@@ -60,6 +64,7 @@
 	data-disabled={disabled}
 	data-readonly={readonly}
 	data-error={error}
+	data-with-message={!!messageValue}
 >
 	<label class="kit-checkbox__wrapper">
 		<span
