@@ -4,6 +4,7 @@
 :where(.kit-field) {
 	@include color(kit-field, var(--kit-color-surface-2), var(--kit-color-text));
 
+	--kit-field-height: calc(var(--kit-field-h) + var(--kit-field-density-offset) / 2);
 	--kit-field-padding: calc(var(--kit-field-p) + var(--kit-field-density-offset) / 2);
 }
 
@@ -75,7 +76,7 @@
 		gap: var(--kit-field-gap);
 		box-sizing: border-box;
 		min-width: 0;
-		min-height: calc(var(--kit-field-h) + var(--kit-field-density-offset) / 2);
+		min-height: var(--kit-field-height);
 		padding-inline: var(--kit-field-padding);
 		border-radius: var(--kit-field-radius);
 		background-color: var(--kit-field-bg);
@@ -106,6 +107,11 @@
 		align-items: center;
 		gap: 0.375rem;
 		min-width: 0;
+
+		:global(::placeholder) {
+			color: color-mix(in oklab, currentColor, transparent 30%);
+			opacity: 1;
+		}
 	}
 
 	&__prefix,
@@ -139,6 +145,42 @@
 		}
 	}
 
+	&[data-multiline='true'] {
+		.kit-field__box {
+			align-items: flex-start;
+		}
+
+		.kit-field__control {
+			align-items: flex-start;
+			align-self: stretch;
+			z-index: 0;
+		}
+
+		.kit-field__prepend,
+		.kit-field__append,
+		.kit-field__prepend-inner,
+		.kit-field__append-inner,
+		.kit-field__clear,
+		.kit-field__prefix,
+		.kit-field__suffix {
+			height: var(--kit-field-height);
+		}
+	}
+
+	&[data-resize='vertical'] .kit-field__box {
+		overflow: hidden;
+		resize: var(--kit-field-resize, vertical);
+	}
+
+	&[data-multiline='true'][data-rounded='full'] .kit-field__box {
+		border-radius: min(var(--kit-field-radius), var(--kit-field-height) / 2);
+	}
+
+	&[data-resize='vertical'][data-variant='text'] .kit-field__box {
+		border-end-start-radius: 0;
+		border-end-end-radius: 0;
+	}
+
 	&__line {
 		position: absolute;
 		right: 0;
@@ -147,6 +189,18 @@
 		height: var(--kit-outline-weight);
 		background-color: var(--kit-field-border);
 		pointer-events: none;
+	}
+
+	&[data-readonly='true'] {
+		.outline {
+			border-style: dashed;
+		}
+
+		.kit-field__line {
+			height: 0;
+			border-block-end: var(--kit-outline-weight) dashed var(--kit-field-border);
+			background: none;
+		}
 	}
 
 	&[data-error='true'] {
@@ -207,6 +261,10 @@
 // the line of the text variant is visible, the border of the other variants follows the color
 :where(.kit-field[data-variant='text']) {
 	--kit-field-border: var(--kit-field-color, var(--kit-color-border));
+}
+
+:where(.kit-field[data-readonly='true']) {
+	--kit-field-border: color-mix(in oklab, var(--kit-field-fg) 55%, transparent);
 }
 
 /**

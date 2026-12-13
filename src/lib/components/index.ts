@@ -57,6 +57,7 @@ export type { PopoverProps, PopoverTriggerProps } from './popover/popover.types'
 export type { RadioProps, RadioValue, RadioVariant } from './radio/radio.types';
 export type { SeparatorProps } from './separator/separator.types';
 export type { SpacerProps } from './spacer/spacer.types';
+export type { TextareaProps, TextareaResize } from './textarea/textarea.types';
 export type { TextfieldProps } from './textfield/textfield.types';
 export type { ToolbarProps } from './toolbar/toolbar.types';
 export type {
@@ -85,6 +86,7 @@ export { default as KitDropdown } from './dropdown/dropdown.svelte';
 export { default as KitPopover } from './popover/popover.svelte';
 export { default as KitTooltip } from './tooltip/tooltip.svelte';
 export { default as KitField } from './field/field.svelte';
+export { default as KitTextarea } from './textarea/textarea.svelte';
 export { default as KitTextfield } from './textfield/textfield.svelte';
 export { default as KitToolbar } from './toolbar/toolbar.svelte';
 export { default as KitList } from './list/list.svelte';
