@@ -1,0 +1,169 @@
+@use 'mixins' as *;
+
+// box, control (touch area), gap and font size of each size
+$selection-control-sizes: (
+	xs: (
+		0.875rem,
+		1.75rem,
+		0.25rem,
+		var(--kit-font-xs)
+	),
+	sm: (
+		1rem,
+		2rem,
+		0.375rem,
+		var(--kit-font-sm)
+	),
+	md: (
+		1.125rem,
+		2.5rem,
+		0.5rem,
+		var(--kit-font-md)
+	),
+	lg: (
+		1.25rem,
+		2.75rem,
+		0.5rem,
+		var(--kit-font-lg)
+	),
+	xl: (
+		1.5rem,
+		3rem,
+		0.625rem,
+		var(--kit-font-xl)
+	)
+);
+
+@mixin selection-control($name, $active: ':checked') {
+	:where(.#{$name}) {
+		@include color($name, var(--kit-color-accent), var(--kit-color-on-accent));
+
+		--#{$name}-ink: var(
+			--#{$name}-text-color,
+			var(--#{$name}-color, var(--kit-color-accent-text, var(--kit-color-accent)))
+		);
+
+		--#{$name}-stroke: color-mix(in oklab, var(--kit-color-text) 55%, transparent);
+		--#{$name}-control-size: calc(var(--#{$name}-control) + var(--#{$name}-density-offset) / 2);
+		--#{$name}-control-radius: 50%;
+		--#{$name}-label-gap: calc(var(--#{$name}-gap) + var(--#{$name}-density-offset) / 4);
+		--#{$name}-label-offset: calc((var(--#{$name}-control-size) - var(--#{$name}-font) * 1.25) / 2);
+	}
+
+	:where(.#{$name}[data-error='true']) {
+		--#{$name}-stroke: var(--kit-color-error);
+		--#{$name}-bg: var(--kit-color-error);
+		--#{$name}-fg: var(--kit-color-on-error);
+		--#{$name}-ink: var(--kit-color-error-text, var(--kit-color-error));
+	}
+
+	:where(.#{$name}[data-variant='tonal']) {
+		--#{$name}-bg: color-mix(in oklab, var(--#{$name}-ink) 16%, transparent);
+		--#{$name}-fg: var(--#{$name}-ink);
+	}
+
+	.#{$name} {
+		display: inline-flex;
+		flex-direction: column;
+		font-family: var(--kit-font);
+		font-size: var(--#{$name}-font);
+
+		&__wrapper {
+			display: inline-flex;
+			align-items: flex-start;
+			cursor: pointer;
+		}
+
+		&__control {
+			position: relative;
+			display: inline-grid;
+			flex: none;
+			place-items: center;
+			width: var(--#{$name}-control-size);
+			height: var(--#{$name}-control-size);
+			margin-inline: calc((var(--#{$name}-box) - var(--#{$name}-control-size)) / 2);
+			border-radius: var(--#{$name}-control-radius);
+			color: var(--#{$name}-ink);
+
+			&::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				border-radius: inherit;
+				background-color: currentColor;
+				opacity: 0;
+				pointer-events: none;
+				@include color-transition((opacity));
+			}
+		}
+
+		&__input {
+			grid-area: 1 / 1;
+			appearance: none;
+			position: relative;
+			box-sizing: border-box;
+			width: var(--#{$name}-box);
+			height: var(--#{$name}-box);
+			margin: 0;
+			border: 2px solid var(--#{$name}-stroke);
+			border-radius: var(--#{$name}-radius);
+			background-color: transparent;
+			cursor: inherit;
+			@include color-transition((background-color, border-color));
+
+			&:focus-visible {
+				outline: 2px solid var(--kit-color-focus);
+				outline-offset: 2px;
+			}
+
+			&#{$active} {
+				border-color: var(--#{$name}-bg);
+				background-color: var(--#{$name}-bg);
+			}
+		}
+
+		&__label {
+			padding-block: var(--#{$name}-label-offset);
+			padding-inline-start: var(--#{$name}-label-gap);
+			line-height: 1.25;
+			color: var(--kit-color-text);
+		}
+
+		&__message {
+			padding-block-start: 0.25rem;
+			padding-inline-start: calc(var(--#{$name}-box) + var(--#{$name}-label-gap));
+			font-size: 0.75rem;
+			line-height: 1.2;
+			color: var(--kit-color-text-muted);
+		}
+
+		&[data-with-message='true'] &__control {
+			margin-block-end: calc(var(--#{$name}-label-offset) * -1);
+		}
+
+		&[data-with-message='true'] &__label {
+			padding-block-end: 0;
+		}
+
+		&[data-error='true'] &__message {
+			color: var(--kit-color-error-text, var(--kit-color-error));
+		}
+
+		&:not([data-disabled='true'], [data-readonly='true']) &__wrapper:hover &__control::before {
+			opacity: 0.08;
+		}
+
+		&[data-readonly='true'] &__wrapper {
+			cursor: default;
+		}
+
+		&[data-disabled='true'] {
+			opacity: var(--kit-disabled-opacity, 0.55);
+			pointer-events: none;
+			user-select: none;
+		}
+	}
+
+	@include sizes($name, $selection-control-sizes, $keys: (box, control, gap, font));
+	@include density($name);
+}

@@ -1,0 +1,36 @@
+@use '../../styles' as *;
+
+@include selection-control(kit-radio);
+
+:where(.kit-radio) {
+	--kit-radio-radius: 50%;
+}
+
+.kit-radio {
+	&__input {
+		display: grid;
+		place-items: center;
+
+		&::before {
+			content: '';
+			width: 100%;
+			height: 100%;
+			border-radius: inherit;
+			background-color: var(--kit-radio-fg);
+			scale: 0;
+			transition: scale var(--kit-animation-component) ease;
+
+			@media (prefers-reduced-motion: reduce) {
+				transition: none;
+			}
+
+			@media (forced-colors: active) {
+				background-color: CanvasText;
+			}
+		}
+
+		&:checked::before {
+			scale: 0.5;
+		}
+	}
+}
