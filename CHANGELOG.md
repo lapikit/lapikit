@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - New component `kit:select`: `multiple`, option groups, keyboard and typeahead, works in forms.
+- New component `kit:file-input`: drag and drop, `dropzone`, `multiple` with a removable list, `accept` and `maxSize` checked.
 
 ### Changed
 
