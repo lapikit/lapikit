@@ -46,7 +46,9 @@
 		useComponentAttrs('kit-field', { className, sClass, styleAttr, sStyle, color }, rest)
 	);
 	let elevationAttributes = $derived(elevationAttrs(elevation));
-	let hasOutline = $derived(variant === 'outline' || variant === 'surface');
+	let hasOutline = $derived(
+		variant === 'outline' || variant === 'surface' || (readonly && variant !== 'text')
+	);
 
 	let focused = $state(false);
 	let controlId = $derived(id || generatedId);
