@@ -71,8 +71,7 @@
 		const { accepted, rejected } = checkFiles(picked, accept, maxSize);
 		if (accepted.length) files = multiple ? mergeFiles(current, accepted) : accepted.slice(0, 1);
 		syncInput();
-		if (rejected.length) onreject?.(rejected);
-		return accepted.length > 0;
+		return { accepted, rejected };
 	}
 
 	function notify() {
@@ -99,8 +98,11 @@
 	}
 
 	function handleChange(event: Event & { currentTarget: HTMLInputElement }) {
-		if (event.isTrusted) add([...(event.currentTarget.files ?? [])]);
+		const { rejected } = event.isTrusted
+			? add([...(event.currentTarget.files ?? [])])
+			: { rejected: [] };
 		onchange?.(event);
+		if (rejected.length) onreject?.(rejected);
 	}
 
 	function handleDrag(event: DragEvent & { currentTarget: HTMLInputElement }) {
@@ -117,7 +119,9 @@
 		const dropped = [...(event.dataTransfer?.files ?? [])];
 		if (event.defaultPrevented || !dropped.length) return;
 		event.preventDefault();
-		if (add(dropped)) notify();
+		const { accepted, rejected } = add(dropped);
+		if (accepted.length) notify();
+		if (rejected.length) onreject?.(rejected);
 	}
 
 	$effect(syncInput);
