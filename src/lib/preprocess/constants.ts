@@ -11,6 +11,8 @@ export const lapikitComponentPaths: Readonly<Record<string, string>> = {
 	popover: 'popover/popover.svelte',
 	tooltip: 'tooltip/tooltip.svelte',
 	field: 'field/field.svelte',
+	'file-input': 'file-input/file-input.svelte',
+	select: 'select/select.svelte',
 	textarea: 'textarea/textarea.svelte',
 	textfield: 'textfield/textfield.svelte',
 	toolbar: 'toolbar/toolbar.svelte',

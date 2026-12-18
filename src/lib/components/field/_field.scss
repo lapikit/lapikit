@@ -176,9 +176,14 @@
 		border-radius: min(var(--kit-field-radius), var(--kit-field-height) / 2);
 	}
 
-	&[data-resize='vertical'][data-variant='text'] .kit-field__box {
-		border-end-start-radius: 0;
-		border-end-end-radius: 0;
+	&[data-variant='text'][data-rounded] .kit-field__box {
+		outline: none;
+		border-radius: 0;
+	}
+
+	&[data-focused='true'] .kit-field__line {
+		--kit-outline-weight: 2px;
+		--kit-field-border: var(--kit-color-focus);
 	}
 
 	&__line {
@@ -235,6 +240,26 @@
 
 	&__message-suffix {
 		text-align: end;
+	}
+}
+
+@media (forced-colors: active) {
+	.kit-field:is([data-variant='filled'], [data-variant='tonal']):not([data-readonly='true'])
+		.kit-field__box::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border: var(--kit-outline-weight) solid CanvasText;
+		border-radius: inherit;
+		pointer-events: none;
+	}
+
+	.kit-field:not([data-readonly='true']) .kit-field__line {
+		background-color: CanvasText;
+	}
+
+	.kit-field[data-focused='true']:not([data-readonly='true']) .kit-field__line {
+		background-color: Highlight;
 	}
 }
 

@@ -3,6 +3,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.4] - 2026-12-18
+
+### Added
+
+- New component `kit:select`: `multiple`, option groups, keyboard and typeahead, works in forms.
+- New component `kit:file-input`: drag and drop, `dropzone`, `multiple` with a removable list, `accept` and `maxSize` checked.
+
+### Changed
+
+- `kit:field`, `kit:textfield`, `kit:textarea`: the focus of the `text` variant is shown on its bottom line.
+
+### Fixed
+
+- `kit:field`, `kit:textfield`, `kit:textarea`: the border stays visible in high contrast mode.
+
 ## [0.9.3] - 2026-12-14
 
 ### Added

@@ -6,28 +6,7 @@
 	&__icon {
 		grid-area: 1 / 1;
 		position: relative;
-		width: var(--kit-checkbox-box);
-		height: var(--kit-checkbox-box);
-		fill: none;
-		stroke: var(--kit-checkbox-fg);
-		stroke-width: 3;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-		pointer-events: none;
-
-		@media (forced-colors: active) {
-			stroke: CanvasText;
-		}
-
-		path {
-			stroke-dasharray: 1;
-			stroke-dashoffset: 1;
-			transition: stroke-dashoffset var(--kit-animation-component) ease;
-
-			@media (prefers-reduced-motion: reduce) {
-				transition: none;
-			}
-		}
+		@include check-icon(kit-checkbox);
 	}
 
 	&__input:checked:not(:indeterminate) + &__icon &__check,

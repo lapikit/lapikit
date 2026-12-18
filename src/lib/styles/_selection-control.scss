@@ -34,16 +34,62 @@ $selection-control-sizes: (
 	)
 );
 
+@mixin selection-colors($name) {
+	@include color($name, var(--kit-color-accent), var(--kit-color-on-accent));
+
+	--#{$name}-stroke: color-mix(in oklab, var(--kit-color-text) 55%, transparent);
+}
+
+@mixin selection-box($name) {
+	box-sizing: border-box;
+	width: var(--#{$name}-box);
+	height: var(--#{$name}-box);
+	margin: 0;
+	border: 2px solid var(--#{$name}-stroke);
+	border-radius: var(--#{$name}-radius);
+	background-color: transparent;
+	@include color-transition((background-color, border-color));
+}
+
+@mixin selection-box-active($name) {
+	border-color: var(--#{$name}-bg);
+	background-color: var(--#{$name}-bg);
+}
+
+@mixin check-icon($name) {
+	width: var(--#{$name}-box);
+	height: var(--#{$name}-box);
+	fill: none;
+	stroke: var(--#{$name}-fg);
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	pointer-events: none;
+
+	@media (forced-colors: active) {
+		stroke: CanvasText;
+	}
+
+	path {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+		transition: stroke-dashoffset var(--kit-animation-component) ease;
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
+}
+
 @mixin selection-control($name, $active: ':checked') {
 	:where(.#{$name}) {
-		@include color($name, var(--kit-color-accent), var(--kit-color-on-accent));
+		@include selection-colors($name);
 
 		--#{$name}-ink: var(
 			--#{$name}-text-color,
 			var(--#{$name}-color, var(--kit-color-accent-text, var(--kit-color-accent)))
 		);
 
-		--#{$name}-stroke: color-mix(in oklab, var(--kit-color-text) 55%, transparent);
 		--#{$name}-control-size: calc(var(--#{$name}-control) + var(--#{$name}-density-offset) / 2);
 		--#{$name}-control-radius: 50%;
 		--#{$name}-label-gap: calc(var(--#{$name}-gap) + var(--#{$name}-density-offset) / 4);
@@ -101,15 +147,8 @@ $selection-control-sizes: (
 			grid-area: 1 / 1;
 			appearance: none;
 			position: relative;
-			box-sizing: border-box;
-			width: var(--#{$name}-box);
-			height: var(--#{$name}-box);
-			margin: 0;
-			border: 2px solid var(--#{$name}-stroke);
-			border-radius: var(--#{$name}-radius);
-			background-color: transparent;
 			cursor: inherit;
-			@include color-transition((background-color, border-color));
+			@include selection-box($name);
 
 			&:focus-visible {
 				outline: 2px solid var(--kit-color-focus);
@@ -117,8 +156,7 @@ $selection-control-sizes: (
 			}
 
 			&#{$active} {
-				border-color: var(--#{$name}-bg);
-				background-color: var(--#{$name}-bg);
+				@include selection-box-active($name);
 			}
 		}
 
