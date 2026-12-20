@@ -10,9 +10,11 @@
 		"email": "contact@lapikit.dev"
 	},
 	"homepage": "https://lapikit.dev",
+	"bugs": "https://github.com/lapikit/lapikit/issues",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/lapikit/lapikit-repl.git"
+		"url": "git+https://github.com/lapikit/lapikit.git",
+		"directory": "packages/repl"
 	},
 	"funding": "https://buymeacoffee.com/nycolaide",
 	"scripts": {

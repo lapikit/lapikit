@@ -8,7 +8,8 @@
 	"homepage": "https://lapikit.dev",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/lapikit/lapikit.git"
+		"url": "git+https://github.com/lapikit/lapikit.git",
+		"directory": "packages/lapikit"
 	},
 	"author": {
 		"name": "Nycolaide",

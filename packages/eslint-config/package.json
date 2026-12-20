@@ -8,14 +8,15 @@
   "homepage": "https://lapikit.dev/docs/environments",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lapikit/eslint-config-lapikit"
+    "url": "git+https://github.com/lapikit/lapikit.git",
+    "directory": "packages/eslint-config"
   },
   "author": {
     "name": "Nycolaide",
     "email": "contact@lapikit.dev"
   },
   "funding": "https://buymeacoffee.com/nycolaide",
-  "bugs": "https://github.com/lapikit/eslint-config-lapikit/issues",
+  "bugs": "https://github.com/lapikit/lapikit/issues",
   "files": [
     "index.js",
     "README.md",

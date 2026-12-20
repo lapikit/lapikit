@@ -1,0 +1,15 @@
+{
+	"name": "lapikit-monorepo",
+	"private": true,
+	"type": "module",
+	"workspaces": [
+		"packages/*"
+	],
+	"scripts": {
+		"build": "bun run --filter lapikit build && bun run --filter @lapikit/repl build",
+		"check": "bun run --filter lapikit build && bun run --filter './packages/*' check",
+		"lint": "bun run --filter './packages/*' lint",
+		"format": "bun run --filter './packages/*' format",
+		"test": "bun run --filter './packages/*' test"
+	}
+}
