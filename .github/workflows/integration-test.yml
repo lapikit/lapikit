@@ -116,22 +116,25 @@ jobs:
       - name: Build
         run: bun run build
 
-  publish-release-insider:
-    name: Deploy Insider
+  publish:
+    name: Deploy
     needs: build
-    if: github.ref != 'refs/heads/main'
-    permissions:
-      id-token: write
-      contents: read
-    uses: ./.github/workflows/insider-release.yml
-    secrets: inherit
-
-  publish-release-latest:
-    name: Deploy Latest
-    needs: build
-    if: github.ref == 'refs/heads/main'
     permissions:
       id-token: write
       contents: write
-    uses: ./.github/workflows/latest-release.yml
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: lapikit
+            changelog_url: https://lapikit.dev/docs/changelog
+          - package: repl
+            changelog_url: https://github.com/lapikit/lapikit/blob/main/packages/repl/CHANGELOG.md
+          - package: eslint-config
+            changelog_url: ''
+    uses: ./.github/workflows/release.yml
+    with:
+      package: ${{ matrix.package }}
+      channel: ${{ github.ref == 'refs/heads/main' && 'latest' || 'insiders' }}
+      changelog_url: ${{ matrix.changelog_url }}
     secrets: inherit
