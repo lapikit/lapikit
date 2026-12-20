@@ -6,7 +6,7 @@
 		"packages/*"
 	],
 	"scripts": {
-		"build": "bun run --filter lapikit build && bun run --filter @lapikit/repl build",
+		"build": "bun run --filter lapikit build && bun run --filter './packages/*' --filter '!lapikit' build",
 		"check": "bun run --filter lapikit build && bun run --filter './packages/*' check",
 		"lint": "bun run --filter './packages/*' lint",
 		"format": "bun run --filter './packages/*' format",
