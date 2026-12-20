@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { copyToClipboard } from '$lib/utils.js';
-	import { getHighlighterSingleton, resolveLang } from '$lib/shiki.js';
+	import { copyToClipboard } from '#lib/utils.js';
+	import { getHighlighterSingleton, resolveLang } from '#lib/shiki.js';
 	import { createTheme } from 'lapikit/hooks';
 	import { MediaQuery } from 'svelte/reactivity';
-	import type { FileItem, ReplProps } from '$lib/types.js';
+	import type { FileItem, ReplProps } from '#lib/types.js';
 
 	// components
-	import Toolbar from '$lib/Toolbar.svelte';
-	import Files from '$lib/Files.svelte';
+	import Toolbar from '#lib/Toolbar.svelte';
+	import Files from '#lib/Files.svelte';
 
 	let { title, content, children, presentation }: ReplProps = $props();
 

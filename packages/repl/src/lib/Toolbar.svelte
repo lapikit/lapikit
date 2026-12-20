@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { ToolbarProps } from '$lib/types.js';
-	import Button from '$lib/Button.svelte';
-	import { dictionary } from '$lib/utils.js';
+	import type { ToolbarProps } from '#lib/types.js';
+	import Button from '#lib/Button.svelte';
+	import { dictionary } from '#lib/utils.js';
 	import { Copy, Check, Code, Codesandbox, Moon, Sun } from '@lucide/svelte';
 
 	let {

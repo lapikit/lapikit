@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { FileItem, FilesProps } from '$lib/types.js';
-	import { dictionaryIcons, dictionaryPkgIcons } from '$lib/utils.js';
+	import type { FileItem, FilesProps } from '#lib/types.js';
+	import { dictionaryIcons, dictionaryPkgIcons } from '#lib/utils.js';
 
 	let { files, activeIndex = $bindable(), modeState, viewState }: FilesProps = $props();
 

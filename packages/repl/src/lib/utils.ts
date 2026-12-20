@@ -1,13 +1,13 @@
-import javascript from '$lib/languages/javascript.svg';
-import typescript from '$lib/languages/typescript.svg';
-import svelte from '$lib/languages/svelte.svg';
-import css from '$lib/languages/css.svg';
-import html from '$lib/languages/html.svg';
-import shell from '$lib/languages/shell.svg';
-import npm from '$lib/pkg/npm.svg';
-import pnpm from '$lib/pkg/pnpm.svg';
-import yarn from '$lib/pkg/yarn.svg';
-import bun from '$lib/pkg/bun.svg';
+import javascript from '#lib/languages/javascript.svg';
+import typescript from '#lib/languages/typescript.svg';
+import svelte from '#lib/languages/svelte.svg';
+import css from '#lib/languages/css.svg';
+import html from '#lib/languages/html.svg';
+import shell from '#lib/languages/shell.svg';
+import npm from '#lib/pkg/npm.svg';
+import pnpm from '#lib/pkg/pnpm.svg';
+import yarn from '#lib/pkg/yarn.svg';
+import bun from '#lib/pkg/bun.svg';
 
 export const copyToClipboard = (value: string) => {
 	if (navigator.clipboard && window.isSecureContext) {
