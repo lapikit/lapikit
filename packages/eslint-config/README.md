@@ -98,6 +98,6 @@ This package only handles ESLint false positives. Your IDE may still show a `ts(
 
 ## License
 
-Licensed under the [MIT license](https://github.com/lapikit/eslint-config-lapikit/blob/main/LICENSE).
+Licensed under the [MIT license](https://github.com/lapikit/lapikit/blob/main/packages/eslint-config/LICENSE).
 
 Copyright © 2025 - 2026 Nycolaide
