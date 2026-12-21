@@ -1,0 +1,184 @@
+name: Release
+
+on:
+  workflow_call:
+    inputs:
+      package:
+        description: Folder of the package in packages/
+        required: true
+        type: string
+      channel:
+        description: insiders or latest
+        required: true
+        type: string
+      changelog_url:
+        required: false
+        type: string
+        default: ''
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Folder of the package in packages/
+        required: true
+        type: choice
+        options:
+          - lapikit
+          - repl
+          - eslint-config
+      channel:
+        description: insiders or latest
+        required: true
+        type: choice
+        options:
+          - insiders
+          - latest
+      changelog_url:
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  id-token: write
+  contents: write
+
+env:
+  NODE_VERSION: 'lts/*'
+  BUN_VERSION: 'latest'
+
+jobs:
+  publish:
+    name: Publish ${{ inputs.package }} (${{ inputs.channel }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: packages/${{ inputs.package }}
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+
+      - name: Setup Node LTS
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: update .npmrc
+        run: |
+          echo "engine-strict=false" > ~/.npmrc
+          echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" >> ~/.npmrc
+
+      - name: read package
+        id: pkg
+        run: |
+          name=$(jq -r .name package.json)
+          echo "name=$name" >> $GITHUB_OUTPUT
+          echo "tag_prefix=${name#@}" >> $GITHUB_OUTPUT
+
+      - name: detect changes
+        id: changes
+        working-directory: .
+        run: |
+          before="${{ github.event.before }}"
+          if [ "${{ inputs.channel }}" != "insiders" ]; then
+            echo "changed=true" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+          if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$before^{commit}" 2>/dev/null; then
+            echo "No previous commit to compare with, publishing."
+            echo "changed=true" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+          files=$(git diff --name-only "$before" "${{ github.sha }}")
+          if echo "$files" | grep -qE '^packages/${{ inputs.package }}/' || echo "$files" | grep -qvE '^packages/'; then
+            echo "Changes found for ${{ inputs.package }} or at the root."
+            echo "changed=true" >> $GITHUB_OUTPUT
+          else
+            echo "No change for ${{ inputs.package }}, skipping."
+            echo "changed=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: set insiders version
+        if: inputs.channel == 'insiders'
+        run: |
+          version="0.0.0-insiders.$(git rev-parse --short HEAD)"
+          jq --tab --arg version "$version" '.version = $version' package.json > package.json.tmp
+          mv package.json.tmp package.json
+
+      - name: resolve version
+        id: version
+        run: |
+          version=$(jq -r .version package.json)
+          echo "version=$version" >> $GITHUB_OUTPUT
+          if [ "${{ steps.changes.outputs.changed }}" != "true" ]; then
+            echo "should_publish=false" >> $GITHUB_OUTPUT
+          elif npm view "${{ steps.pkg.outputs.name }}@$version" version > /dev/null 2>&1; then
+            echo "Version $version already exists on npm."
+            echo "should_publish=false" >> $GITHUB_OUTPUT
+          else
+            echo "Version $version is new."
+            echo "should_publish=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: install dependencies
+        if: steps.version.outputs.should_publish == 'true'
+        working-directory: .
+        run: bun install --frozen-lockfile
+
+      - name: build
+        if: steps.version.outputs.should_publish == 'true'
+        working-directory: .
+        run: bun run build
+
+      - name: verify package
+        if: steps.version.outputs.should_publish == 'true'
+        run: npm pack --dry-run
+
+      - name: publish to npm
+        if: steps.version.outputs.should_publish == 'true'
+        run: |
+          echo "Publishing ${{ steps.pkg.outputs.name }}@${{ steps.version.outputs.version }}"
+          if [ "${{ inputs.channel }}" = "insiders" ]; then
+            npm publish --access public --tag insiders --provenance
+          else
+            npm publish --access public --provenance
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: add release notes to github release
+        if: steps.version.outputs.should_publish == 'true' && inputs.channel == 'latest'
+        uses: softprops/action-gh-release@v3
+        with:
+          token: ${{ github.token }}
+          tag_name: ${{ steps.pkg.outputs.tag_prefix }}@${{ steps.version.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          make_latest: ${{ inputs.package == 'lapikit' }}
+          body: |
+            ${{ inputs.changelog_url && format('Read changelog: [{0}]({0})', inputs.changelog_url) || '' }}
+
+            Install this update:
+            ```bash
+            npm i -D ${{ steps.pkg.outputs.name }}@${{ steps.version.outputs.version }}
+            ```
+
+            Thank you for using Lapikit!
+
+      - name: trigger lapikit.dev
+        if: steps.version.outputs.should_publish == 'true' && inputs.channel == 'latest' && inputs.package == 'lapikit'
+        uses: actions/github-script@v9
+        with:
+          github-token: ${{ secrets.PAT_TOKEN }}
+          script: |
+            await github.rest.repos.createDispatchEvent({
+              owner: 'lapikit',
+              repo: 'lapikit.dev',
+              event_type: 'lapikit-updated'
+            })

@@ -1,0 +1,37 @@
+{
+  "name": "eslint-config-lapikit",
+  "version": "0.0.6",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://lapikit.dev/docs/environments",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lapikit/lapikit.git",
+    "directory": "packages/eslint-config"
+  },
+  "author": {
+    "name": "Nycolaide",
+    "email": "contact@lapikit.dev"
+  },
+  "funding": "https://buymeacoffee.com/nycolaide",
+  "bugs": "https://github.com/lapikit/lapikit/issues",
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "peerDependencies": {
+    "lapikit": ">=0.6.2"
+  },
+  "keywords": [
+    "svelte",
+    "eslint",
+    "configuration",
+    "lapikit"
+  ]
+}
