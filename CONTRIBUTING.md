@@ -84,16 +84,24 @@ We encourage contributions via pull requests (PRs)! Here's the process:
 
 ## 6. Development Setup
 
+This repository is a monorepo with three packages, each published to npm on its own:
+
+| Folder                   | npm package             |
+| ------------------------ | ----------------------- |
+| `packages/lapikit`       | `lapikit`               |
+| `packages/repl`          | `@lapikit/repl`         |
+| `packages/eslint-config` | `eslint-config-lapikit` |
+
 To get started with development:
 
 1.  **Use Node 20.19 or later:** the repository has an `.nvmrc`, run `nvm use` to switch to the right version.
 2.  **Clone the Repository:** `git clone https://github.com/lapikit/lapikit.git`
-3.  **Install Dependencies:** `bun install`
-4.  **Create a Playground:** `src/routes` is ignored by git, so each contributor keeps their own. Create `src/routes/+page.svelte` and import the components from `$lib/components`:
+3.  **Install Dependencies:** `bun install` at the root installs every package and links them together.
+4.  **Create a Playground:** `packages/lapikit/src/routes` is ignored by git, so each contributor keeps their own. Create `packages/lapikit/src/routes/+page.svelte` and import the components from `#lib/components`:
 
     ```svelte
     <script>
-    	import { KitApp, KitBtn } from '$lib/components';
+    	import { KitApp, KitBtn } from '#lib/components';
     </script>
 
     <KitApp>
@@ -103,14 +111,14 @@ To get started with development:
 
     The `<kit:btn>` syntax needs the Lili preprocessor, which is not set up in this repository: use the `Kit*` components here.
 
-5.  **Run the Development Server:** `bun dev`, then open the playground.
-6.  **Check Your Changes:** `bun run check`, `bun run lint` and `bun run test` must pass. `bun run build` builds the package in `dist` and runs `publint`.
+5.  **Run the Development Server:** `bun run --filter lapikit dev` at the root (or `bun dev` in `packages/lapikit`), then open the playground.
+6.  **Check Your Changes:** at the root, `bun run check`, `bun run lint` and `bun run test` must pass for every package. `bun run build` builds lapikit first, then the other packages, and runs `publint`.
 
 The documentation lives in a separate repository: [lapikit/lapikit.dev](https://github.com/lapikit/lapikit.dev).
 
 ## 7. Coding Style
 
-We use [ESLint](https://eslint.org/) and [Prettier](https://prettier.io/) to enforce a consistent coding style. Please ensure your code adheres to these guidelines. You can run `bun lint` to check for linting errors and `bun format` to automatically format your code.
+We use [ESLint](https://eslint.org/) and [Prettier](https://prettier.io/) to enforce a consistent coding style. Please ensure your code adheres to these guidelines. You can run `bun run lint` to check for linting errors and `bun run format` to automatically format your code.
 
 - Follow existing naming conventions (e.g., camelCase for variables and functions, PascalCase for components).
 - Write clear and concise code.
