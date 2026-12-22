@@ -53,7 +53,7 @@
     },
     "packages/repl": {
       "name": "@lapikit/repl",
-      "version": "0.0.10",
+      "version": "0.0.11",
       "dependencies": {
         "@lucide/svelte": "^0.562.0",
         "shiki": "^3.20.0",
