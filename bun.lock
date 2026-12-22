@@ -7,7 +7,7 @@
     },
     "packages/eslint-config": {
       "name": "eslint-config-lapikit",
-      "version": "0.0.6",
+      "version": "0.0.7",
       "peerDependencies": {
         "lapikit": ">=0.6.2",
       },
