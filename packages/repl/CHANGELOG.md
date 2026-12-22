@@ -19,21 +19,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Support `lapikit` 0.9 (peer dependency `^0.8.4 || ^0.9.0`)
 - Remove the `@sveltejs/kit` peer dependency: the REPL works with SvelteKit 2, SvelteKit 3 or any Svelte 5 app
 
-## [0.0.9] - 2025-11-20
+## [0.0.9] - 2026-11-20
 
 ### Added
 
 - Add new package manager supported
 - Add icon pnpm
 
-## [0.0.8] - 2025-11-17
+## [0.0.8] - 2026-11-17
 
 ### Updated
 
 - Update lapikit version required for 0.8.4
 - Change import actions to hooks
 
-## [0.0.7] - 2025-09-23
+## [0.0.7] - 2026-09-23
 
 ### Added
 
@@ -49,23 +49,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - if you create LazyRepl, initialize @lapikit/repl broke regulary
 
-## [0.0.6] - 2025-02-17
+## [0.0.6] - 2026-02-17
 
 ### Updated
 
 - Update funding link and homepage ref for lapikit/repl
 
-## [0.0.5] - 2025-02-17
+## [0.0.5] - 2026-02-17
 
 Lapikit/Repl package plugin for lapikit standalone repo
 
-## [0.0.4] - 2025-01-25
+## [0.0.4] - 2026-01-25
 
 ### Updated
 
 - Update UI
 
-## [0.0.3] - 2025-01-16
+## [0.0.3] - 2026-01-16
 
 ### Added
 
@@ -83,7 +83,7 @@ Lapikit/Repl package plugin for lapikit standalone repo
 - Crash for first render component
 - Crash for rerender code with shiki
 
-## [0.0.2] - 2025-01-08
+## [0.0.2] - 2026-01-08
 
 ### Added
 
@@ -95,7 +95,7 @@ Lapikit/Repl package plugin for lapikit standalone repo
 
 - Update structural component
 
-## [0.0.1] - 2025-01-07
+## [0.0.1] - 2026-01-07
 
 ### Added
 
